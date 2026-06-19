@@ -21,7 +21,7 @@ services:
     build:
       context: ./backend
     ports:
-      - "8000:8000"
+      - "8081:8081"
     environment:
       - DATABASE_URL=${DATABASE_URL}
     depends_on:
@@ -34,7 +34,7 @@ services:
           "CMD",
           "python",
           "-c",
-          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8081/health', timeout=5)",
         ]
       interval: 10s
       timeout: 5s

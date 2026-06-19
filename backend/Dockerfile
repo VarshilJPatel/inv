@@ -25,6 +25,6 @@ COPY --chown=appuser:appuser . .
 
 USER appuser
 
-EXPOSE 8000
+EXPOSE 8081
 
 CMD ["gunicorn", "src.main:app", "-c", "gunicorn.conf.py"]
