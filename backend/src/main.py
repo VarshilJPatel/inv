@@ -12,20 +12,20 @@ from src.api.v1.orders import router as order_router
 from src.core.exceptions import http_exception_handler
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Startup
-    Base.metadata.create_all(bind=engine)
+# async def lifespan(app: FastAPI):
+#     # Startup
+#     Base.metadata.create_all(bind=engine)
 
-    yield
+#     yield
 
-    # Shutdown
-    pass
+#     # Shutdown
+#     pass
 
 
 app = FastAPI(
     title="Inventory Management API",
     version="1.0.0",
-    lifespan=lifespan,
+    # lifespan=lifespan,
 )
 
 app.add_middleware(

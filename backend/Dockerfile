@@ -27,4 +27,5 @@ USER appuser
 
 EXPOSE 8081
 
-CMD ["gunicorn", "src.main:app", "-c", "gunicorn.conf.py"]
+# CMD ["gunicorn", "src.main:app", "-c", "gunicorn.conf.py"]
+CMD ["sh", "-c", "alembic upgrade head && gunicorn src.main:app -c gunicorn.conf.py"]
